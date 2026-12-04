@@ -309,6 +309,17 @@
 .price-note { font-size: 14px; line-height: 1.6; color: #cfc5dc; }
 .price-terms { margin: 26px 0 0; font-size: 15px; line-height: 1.8; color: #e3dbea; max-width: 760px; }
 @media (min-width: 860px) { .price-grid { grid-template-columns: repeat(3, 1fr); } }
+
+.work-grid { display: grid; gap: 22px; margin: 34px 0 0; padding: 0; list-style: none; }
+.work-card { border-radius: 20px; overflow: hidden; background: #fff; box-shadow: 0 18px 50px rgba(21,34,56,.10); }
+.work-shot { background: #0f0f12; line-height: 0; }
+.work-shot img { width: 100%; height: auto; display: block; }
+.work-body { padding: 24px 26px 28px; }
+.work-body h3 { margin: 0 0 12px; font-size: 21px; letter-spacing: -.01em; }
+.work-body p { margin: 0 0 10px; font-size: 15px; line-height: 1.7; color: #4a5568; }
+.work-body strong { color: #152238; font-weight: 600; }
+.work-note { margin: 26px 0 0; font-size: 15px; line-height: 1.7; color: #586173; }
+@media (min-width: 880px) { .work-grid { grid-template-columns: repeat(2, 1fr); } }
 </style>
 </head>
 <body>
@@ -349,14 +360,7 @@
       </div>
     </section>
 
-    <section class="wrap section" id="portfolio" aria-labelledby="portfolio-title">
-      <div class="section-head centered"><div class="section-label">Визуальные идеи</div><h2 id="portfolio-title">Три направления дизайна.</h2><p class="section-intro">Демо-макеты показывают, как по-разному может выглядеть сайт под вашу задачу.</p></div>
-      <div class="portfolio-grid">
-        <figure class="project"><div class="concept-art"><div class="concept-screen concept-store" aria-hidden="true"><div class="concept-top"><b>OBJECTS</b><span>КОЛЛЕКЦИЯ · О НАС</span><b>↗</b></div><div class="concept-body"><div class="concept-copy"><small>ПРЕДМЕТЫ ДЛЯ ДОМА</small><strong>Тише.<br>Ближе.<br>Ваше.</strong><i>Смотреть коллекцию</i></div><span class="concept-shape store-object"></span></div></div></div><figcaption><span class="concept-tag">Демо-макет</span><h3>Интернет-магазин</h3><p>Витрина товаров и коллекций</p></figcaption></figure>
-        <figure class="project"><div class="concept-art"><div class="concept-screen concept-service" aria-hidden="true"><div class="concept-top"><b>ПРАКТИКА</b><span>УСЛУГИ · ОБО МНЕ · СВЯЗЬ</span><b>↗</b></div><div class="concept-body"><div class="concept-copy"><small>ПРОСТРАНСТВО ДЛЯ СЕБЯ</small><strong>Выдохнуть.<br>Разобраться.</strong><i>Записаться на встречу</i></div><span class="concept-shape service-shape"></span></div></div></div><figcaption><span class="concept-tag">Демо-макет</span><h3>Сайт специалиста</h3><p>Услуги, подход и запись на разговор</p></figcaption></figure>
-        <figure class="project"><div class="concept-art"><div class="concept-screen concept-editorial" aria-hidden="true"><div class="concept-top"><b>ЛИЧНЫЙ ПРОЕКТ</b><span>ИСТОРИЯ · ЗАМЕТКИ</span><b>↗</b></div><div class="concept-body"><div class="concept-copy"><small>ЗАМЕЧАТЬ ВАЖНОЕ</small><strong>Собирать<br>впечатления.</strong><i>Читать историю</i></div><span class="concept-shape editorial-shape"></span></div></div></div><figcaption><span class="concept-tag">Демо-макет</span><h3>Личный проект</h3><p>История, заметки и авторский стиль</p></figcaption></figure>
-      </div>
-    </section>
+    <section class="wrap section" id="portfolio" aria-labelledby="portfolio-title"><div class="section-head centered"><div class="section-label">Примеры работ</div><h2 id="portfolio-title">Сайты, которые я сделала.</h2><p class="section-intro">Каждый — с нуля: структура, тексты, дизайн и вёрстка под телефон. Ниже — задача, что именно я делала и как это работает.</p></div><ul class="work-grid"><li class="work-card"><div class="work-shot"><img src="assets/rabota-dron-mdr.jpg" alt="Сайт дрона MDR Ultra Light — тёмная главная с фотографией дрона и кнопкой предзаказа" loading="lazy" width="1200" height="750"></div><div class="work-body"><h3>MDR — линейка дронов</h3><p class="work-task"><strong>Задача:</strong> показать три модели дронов так, чтобы посетитель сразу понял разницу и мог оформить предзаказ.</p><p class="work-done"><strong>Что сделала:</strong> тёмная подача под технику, переключатель моделей, крупный первый экран, кнопки предзаказа и перехода к деталям, каталог и блок о компании.</p><p class="work-result"><strong>Результат:</strong> витрина товара, которая рассказывает о продукте и ведёт к предзаказу с первого экрана.</p></div></li><li class="work-card"><div class="work-shot"><img src="assets/rabota-fen-whoosh.jpg" alt="Сайт фена Whoosh — светлая страница с фотографией фена и описанием модели" loading="lazy" width="1200" height="750"></div><div class="work-body"><h3>Whoosh — фен для Yudaev</h3><p class="work-task"><strong>Задача:</strong> продать один продукт: показать дизайн фена и объяснить, чем он отличается от привычных.</p><p class="work-done"><strong>Что сделала:</strong> светлая минималистичная страница, акцент на фотографии продукта, спокойная типографика, описание модели и кнопка заказа.</p><p class="work-result"><strong>Результат:</strong> страница одного товара, где продукт виден крупно, а заказ — в один клик.</p></div></li></ul><p class="work-note">Первым клиентам — скидка 30% за отзыв с разрешением показать работу в этом разделе.</p></section>
     <section class="section included-band" id="included" aria-labelledby="included-title"><div class="wrap">
       <div class="section-head centered"><div class="section-label">Что входит</div><h2 id="included-title">От структуры до версии для телефона.</h2><p class="section-intro">Содержание и оформление страницы собираются вокруг вашей задачи.</p></div>
       <div class="included-grid"><article class="included-item"><span>01</span><h3>Структура страницы</h3><p>Определяем нужные разделы и порядок информации.</p></article><article class="included-item"><span>02</span><h3>Визуальный дизайн</h3><p>Подбираем оформление, типографику и акценты для страницы.</p></article><article class="included-item"><span>03</span><h3>Версия для телефона</h3><p>Настраиваем расположение блоков для небольшого экрана.</p></article></div>
