@@ -323,11 +323,25 @@
 
 .contact-mail { display: inline-block; margin-top: 8px; font-size: 17px; color: #4a3a63; text-decoration: underline; text-underline-offset: 3px; }
 .contact-mail:hover { color: #241735; }
+
+.svc-grid { display: grid; gap: 20px; margin: 34px 0 0; padding: 0; list-style: none; }
+.svc-card { display: flex; flex-direction: column; padding: 28px 26px 30px; border-radius: 20px; background: #fff; box-shadow: 0 16px 44px rgba(21,34,56,.09); }
+.svc-num { font-size: 13px; letter-spacing: .14em; color: #8b7aa8; margin-bottom: 10px; }
+.svc-card h3 { margin: 0 0 12px; font-size: 24px; letter-spacing: -.01em; }
+.svc-lead { margin: 0 0 16px; font-size: 15px; line-height: 1.75; color: #4a5568; }
+.svc-sub { margin: 6px 0 8px; font-size: 13px; text-transform: uppercase; letter-spacing: .09em; color: #8b7aa8; }
+.svc-list { margin: 0 0 18px; padding-left: 20px; }
+.svc-list li { font-size: 15px; line-height: 1.7; color: #3d4a5c; margin-bottom: 6px; }
+.svc-foot { display: flex; flex-wrap: wrap; align-items: baseline; gap: 14px; margin-top: auto; padding-top: 16px; border-top: 1px solid #e8e4ef; }
+.svc-term { font-size: 14px; color: #586173; }
+.svc-price { font-size: 22px; font-weight: 600; color: #241735; }
+.svc-link { display: inline-block; margin-top: 14px; font-size: 15px; color: #4a3a63; text-decoration: underline; text-underline-offset: 3px; }
+@media (min-width: 900px) { .svc-grid { grid-template-columns: repeat(3, 1fr); } }
 </style>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "ProfessionalService",
+  "@type": "Organization",
   "@id": "https://6kpymm28dp-dot.github.io/#business",
   "name": "NataWeb",
   "alternateName": "NataWeb — создание сайтов",
@@ -379,13 +393,14 @@
         "name": "Краснодар"
       },
       "url": "https://6kpymm28dp-dot.github.io/#pricing",
+      "seller": {
+        "@id": "https://6kpymm28dp-dot.github.io/#business"
+      },
       "itemOffered": {
         "@type": "Service",
         "name": "Сайт-визитка",
-        "description": "Одностраничный или трёхстраничный сайт: структура, тексты, дизайн, вёрстка под телефон, форма заявки."
-      },
-      "seller": {
-        "@id": "https://6kpymm28dp-dot.github.io/#business"
+        "description": "Одностраничный или трёхстраничный сайт: структура, тексты, дизайн, вёрстка под телефон, форма заявки.",
+        "url": "https://6kpymm28dp-dot.github.io/#pricing"
       }
     },
     {
@@ -407,13 +422,14 @@
         "name": "Краснодар"
       },
       "url": "https://6kpymm28dp-dot.github.io/#pricing",
+      "seller": {
+        "@id": "https://6kpymm28dp-dot.github.io/#business"
+      },
       "itemOffered": {
         "@type": "Service",
         "name": "Лендинг",
-        "description": "Одна страница с продающей структурой: смысловые блоки, призывы к действию, формы заявки, адаптив под телефон."
-      },
-      "seller": {
-        "@id": "https://6kpymm28dp-dot.github.io/#business"
+        "description": "Одна страница с продающей структурой: смысловые блоки, призывы к действию, формы заявки, адаптив под телефон.",
+        "url": "https://6kpymm28dp-dot.github.io/#pricing"
       }
     },
     {
@@ -435,15 +451,21 @@
         "name": "Краснодар"
       },
       "url": "https://6kpymm28dp-dot.github.io/#pricing",
+      "seller": {
+        "@id": "https://6kpymm28dp-dot.github.io/#business"
+      },
       "itemOffered": {
         "@type": "Service",
         "name": "Интернет-магазин",
-        "description": "Каталог товаров, карточки, корзина и оформление заказа: структура, тексты, дизайн и вёрстка."
-      },
-      "seller": {
-        "@id": "https://6kpymm28dp-dot.github.io/#business"
+        "description": "Каталог товаров, карточки, корзина и оформление заказа: структура, тексты, дизайн и вёрстка.",
+        "url": "https://6kpymm28dp-dot.github.io/#pricing"
       }
     }
+  ],
+  "knowsAbout": [
+    "Сайт-визитка",
+    "Лендинг",
+    "Интернет-магазин"
   ]
 }
 </script>
@@ -492,29 +514,7 @@
       <div class="section-head centered"><div class="section-label">Что входит</div><h2 id="included-title">От структуры до версии для телефона.</h2><p class="section-intro">Содержание и оформление страницы собираются вокруг вашей задачи.</p></div>
       <div class="included-grid"><article class="included-item"><span>01</span><h3>Структура страницы</h3><p>Определяем нужные разделы и порядок информации.</p></article><article class="included-item"><span>02</span><h3>Визуальный дизайн</h3><p>Подбираем оформление, типографику и акценты для страницы.</p></article><article class="included-item"><span>03</span><h3>Версия для телефона</h3><p>Настраиваем расположение блоков для небольшого экрана.</p></article></div>
     </div></section>
-    <section class="wrap section services" id="services" aria-labelledby="services-title">
-      <div class="section-head centered">
-        <div class="section-label">02 / Услуги</div>
-        <h2 id="services-title">Сайт под вашу задачу.</h2>
-      </div>
-      <div class="cards">
-        <article class="card">
-          <div class="card-top"><span class="card-number">01</span><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 5.5h14v13H5zM8 9h8M8 12h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span></div>
-          <h3>Сайт-визитка</h3>
-          <p>Кратко о вас, услугах и способах связи — в одном месте.</p>
-        </article>
-        <article class="card">
-          <div class="card-top"><span class="card-number">02</span><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4.5 6.5h15v11h-15zM8 10h8M8 13h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span></div>
-          <h3>Страница услуги</h3>
-          <p>Понятное описание предложения и важная информация для клиента.</p>
-        </article>
-        <article class="card">
-          <div class="card-top"><span class="card-number">03</span><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4.5 19V5h15v14zM8 8h3v3H8zM13 8h3M13 11h3M8 14h8M8 17h8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
-          <h3>Сайт компании</h3>
-          <p>Разделы о направлении, услугах и контактах вашей компании.</p>
-        </article>
-      </div>
-    </section>
+    <section class="wrap section services" id="services" aria-labelledby="services-title"><div class="section-head centered"><div class="section-label">Услуги</div><h2 id="services-title">Три формата сайтов — с понятным составом.</h2><p class="section-intro">Для каждой услуги — что это, что входит в работу, кому подходит и сколько занимает. Цены и условия — в разделе «Стоимость».</p></div><ul class="svc-grid"><li class="svc-card" id="service-1"><div class="svc-num">01</div><h3>Сайт-визитка</h3><p class="svc-lead">Небольшой сайт о вас и вашем деле: кто вы, что предлагаете и как с вами связаться. Для тех, кому нужна страница в интернете, а не большой портал.</p><div class="svc-sub">Что входит</div><ul class="svc-list"><li>1–3 страницы: главная, услуги, контакты</li><li>Структура и тексты — помогаю собрать смысл</li><li>Дизайн под вашу сферу, а не шаблон наугад</li><li>Вёрстка под телефон и компьютер</li><li>Форма заявки и кликабельные телефон с почтой</li><li>Подключение домена и проверка, что всё открывается</li></ul><div class="svc-sub">Кому подходит</div><p class="svc-lead">Мастерам, специалистам, небольшим студиям и всем, у кого пока нет сайта, но нужно, чтобы вас находили.</p><div class="svc-foot"><span class="svc-term">Срок: 3–5 дней</span><span class="svc-price">от 10 000 ₽</span></div><a class="svc-link" href="#pricing">Смотреть условия →</a></li><li class="svc-card" id="service-2"><div class="svc-num">02</div><h3>Лендинг</h3><p class="svc-lead">Одна страница, которая ведёт посетителя к заявке: показывает задачу, решение, доказательства и призыв. Для тех, кто продвигает конкретную услугу или продукт.</p><div class="svc-sub">Что входит</div><ul class="svc-list"><li>Продающая структура: от боли к предложению</li><li>Смысловые блоки — без воды и общих слов</li><li>Тексты под вашу аудиторию</li><li>Формы заявки и понятный следующий шаг</li><li>Адаптив под телефон — там большая часть посетителей</li><li>Быстрая загрузка и чистый код</li></ul><div class="svc-sub">Кому подходит</div><p class="svc-lead">Тем, кто запускает услугу, продукт или акцию и хочет заявки, а не просто «страницу в интернете».</p><div class="svc-foot"><span class="svc-term">Срок: 5–7 дней</span><span class="svc-price">от 25 000 ₽</span></div><a class="svc-link" href="#pricing">Смотреть условия →</a></li><li class="svc-card" id="service-3"><div class="svc-num">03</div><h3>Интернет-магазин</h3><p class="svc-lead">Сайт с каталогом товаров, корзиной и оформлением заказа. Для тех, кто продаёт не одну услугу, а много товаров и хочет принимать заказы прямо на сайте.</p><div class="svc-sub">Что входит</div><ul class="svc-list"><li>Каталог с категориями и поиском</li><li>Карточки товаров: фото, описание, цена</li><li>Корзина и оформление заказа</li><li>Страницы доставки, оплаты и возврата</li><li>Личный кабинет покупателя — по задаче</li><li>Подключение оплаты и уведомлений о заказе</li></ul><div class="svc-sub">Кому подходит</div><p class="svc-lead">Магазинам и производителям, которым нужен свой сайт с заказами, а не только карточка на маркетплейсе.</p><div class="svc-foot"><span class="svc-term">Срок: от 14 дней</span><span class="svc-price">от 50 000 ₽</span></div><a class="svc-link" href="#pricing">Смотреть условия →</a></li></ul></section>
 
     <section class="section price-band" id="pricing" aria-labelledby="pricing-title"><div class="wrap"><div class="section-label">Стоимость</div><h2 id="pricing-title">Понятные цены — без «узнайте по телефону».</h2><p class="price-copy">Ниже — базовые цены. Итоговая стоимость зависит от количества разделов, сложности дизайна и дополнительных функций. Сначала обсудим задачу — после этого пришлю точную смету и согласую её с вами до начала работы.</p><ul class="price-grid"><li class="price-card"><span class="price-name">Сайт-визитка</span><span class="price-value">от 10 000 ₽</span><span class="price-note">1–3 страницы, адаптивно под телефон, форма заявки</span></li><li class="price-card"><span class="price-name">Лендинг</span><span class="price-value">от 25 000 ₽</span><span class="price-note">одна страница с продающей структурой, блоки, формы</span></li><li class="price-card"><span class="price-name">Интернет-магазин</span><span class="price-value">от 50 000 ₽</span><span class="price-note">каталог, карточки товаров, корзина, оформление заказа</span></li></ul><p class="price-terms">Оплата: 50% предоплата, 50% после сдачи. Срок: визитка — 3–5 дней, лендинг — 5–7 дней, магазин — от 14 дней. Два круга правок входят в стоимость. После сдачи передаю доступы и объясняю, как менять тексты самостоятельно. Гарантия 30 дней на исправление ошибок вёрстки.</p></div></section>
 
