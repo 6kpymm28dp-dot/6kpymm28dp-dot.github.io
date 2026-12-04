@@ -347,6 +347,18 @@
 .terms-list strong { color: #241735; }
 
 #about .about-text + .about-text { margin-top: 14px; }
+
+.contact-grid { display: grid; gap: 20px; max-width: 980px; margin: 34px auto 0; }
+.contact-card, .contact-map { padding: 26px 26px 28px; border-radius: 20px; background: #fff; box-shadow: 0 16px 44px rgba(21,34,56,.09); }
+.contact-card h3, .contact-map h3 { margin: 0 0 16px; font-size: 20px; }
+.contact-line { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; font-size: 16px; line-height: 1.6; color: #3d4a5c; }
+.contact-line strong { min-width: 130px; color: #241735; font-weight: 600; }
+.contact-line a { color: #4a3a63; text-decoration: underline; text-underline-offset: 3px; }
+.contact-note { margin: 14px 0 0; font-size: 14px; line-height: 1.7; color: #7a8494; }
+.map-link { display: flex; align-items: center; gap: 10px; padding: 14px 18px; border-radius: 14px; background: #f4f0fa; color: #241735; font-size: 16px; text-decoration: none; }
+.map-pin { color: #d6336c; font-size: 18px; }
+.map-route { display: inline-block; margin-top: 12px; font-size: 15px; color: #4a3a63; text-decoration: underline; text-underline-offset: 3px; }
+@media (min-width: 880px) { .contact-grid { grid-template-columns: 1fr 1fr; } }
 </style>
 <script type="application/ld+json">
 {
@@ -507,7 +519,6 @@
       <a href="#contacts">Контакты</a>
     </nav>
     <a class="header-phone" href="tel:+79994618503">+7 (999) 461-85-03</a>
-        <a class="contact-mail" href="mailto:info@natawweb.ru">info@natawweb.ru</a>
   </header>
 
   <main id="top">
@@ -622,7 +633,32 @@
 <details><summary>Как начать обсуждение?</summary><p>Позвоните Натали по номеру <a href="tel:+79994618503">+7 (999) 461-85-03</a> и расскажите, какой сайт вам нужен.</p></details>
 </div>
 </section>
-<section class="wrap section invite" id="contacts" aria-labelledby="invite-title"><div class="invite-inner"><div><div class="section-label">Следующий шаг</div><h2 id="invite-title">Расскажите, какой сайт вам нужен.</h2><p>Заполните форму для демонстрации или позвоните Натали, чтобы обсудить задачу.</p><p><a class="contact-phone" href="tel:+79994618503">+7 (999) 461-85-03</a></p></div><form class="contact-form" id="inquiry-form"><label for="first-name">Имя<input id="first-name" name="first-name" autocomplete="given-name" placeholder="Ваше имя" required></label><label for="last-name">Фамилия<input id="last-name" name="last-name" autocomplete="family-name" placeholder="Ваша фамилия" required></label><label for="phone">Телефон<input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" required></label><p class="form-disclaimer">Демонстрационная форма: введённые данные не отправляются и не сохраняются.</p><button class="button" id="check-inquiry" type="button">Отправить</button><p class="form-status" id="form-status" role="status" aria-live="polite"></p></form></div></section>
+<section class="wrap section" id="contacts" aria-labelledby="contacts-title">
+      <div class="section-head centered">
+        <div class="section-label">Следующий шаг</div>
+        <h2 id="contacts-title">Расскажите, какой сайт вам нужен.</h2>
+        <p class="section-intro">Напишите или позвоните Натали — обсудим задачу и сроки. Работаю удалённо по всей России, встречи и согласования проходят онлайн.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-card">
+          <h3>Связаться</h3>
+          <p class="contact-line"><strong>Телефон</strong><a href="tel:+79994618503">+7 (999) 461-85-03</a></p>
+          <p class="contact-line"><strong>Почта</strong><a href="mailto:info@natawweb.ru">info@natawweb.ru</a></p>
+          <p class="contact-line"><strong>Город</strong><span>Краснодар</span></p>
+          <p class="contact-line"><strong>Формат работы</strong><span>Удалённо, по всей России</span></p>
+          <p class="contact-note">Демонстрационная форма: введённые данные не отправляются и не сохраняются.</p>
+        </div>
+        <div class="contact-map">
+          <h3>Краснодар на карте</h3>
+          <a class="map-link" href="https://yandex.ru/maps/35/krasnodar/" target="_blank" rel="noopener">
+            <span class="map-pin" aria-hidden="true">◆</span>
+            <span>Открыть Краснодар на Яндекс.Картах</span>
+          </a>
+          <a class="map-route" href="https://yandex.ru/maps/35/krasnodar/?rtext=~Краснодар&amp;rtt=auto" target="_blank" rel="noopener">Построить маршрут</a>
+          <p class="contact-note">Работаю удалённо: приезжать никуда не нужно, всё обсуждение идёт онлайн.</p>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="wrap">
