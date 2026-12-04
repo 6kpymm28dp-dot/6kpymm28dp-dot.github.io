@@ -359,6 +359,10 @@
 .map-pin { color: #d6336c; font-size: 18px; }
 .map-route { display: inline-block; margin-top: 12px; font-size: 15px; color: #4a3a63; text-decoration: underline; text-underline-offset: 3px; }
 @media (min-width: 880px) { .contact-grid { grid-template-columns: 1fr 1fr; } }
+
+.contact-card { max-width: 640px; margin: 34px auto 0; padding: 26px 26px 28px; border-radius: 20px; background: #fff; box-shadow: 0 16px 44px rgba(21,34,56,.09); }
+.city-link { color: inherit; text-decoration: none; }
+.city-link:hover { text-decoration: underline; text-underline-offset: 3px; }
 </style>
 <script type="application/ld+json">
 {
@@ -639,24 +643,12 @@
         <h2 id="contacts-title">Расскажите, какой сайт вам нужен.</h2>
         <p class="section-intro">Напишите или позвоните Натали — обсудим задачу и сроки. Работаю удалённо по всей России, встречи и согласования проходят онлайн.</p>
       </div>
-      <div class="contact-grid">
-        <div class="contact-card">
-          <h3>Связаться</h3>
-          <p class="contact-line"><strong>Телефон</strong><a href="tel:+79994618503">+7 (999) 461-85-03</a></p>
-          <p class="contact-line"><strong>Почта</strong><a href="mailto:info@natawweb.ru">info@natawweb.ru</a></p>
-          <p class="contact-line"><strong>Город</strong><span>Краснодар</span></p>
-          <p class="contact-line"><strong>Формат работы</strong><span>Удалённо, по всей России</span></p>
-          <p class="contact-note">Демонстрационная форма: введённые данные не отправляются и не сохраняются.</p>
-        </div>
-        <div class="contact-map">
-          <h3>Краснодар на карте</h3>
-          <a class="map-link" href="https://yandex.ru/maps/35/krasnodar/" target="_blank" rel="noopener">
-            <span class="map-pin" aria-hidden="true">◆</span>
-            <span>Открыть Краснодар на Яндекс.Картах</span>
-          </a>
-          <a class="map-route" href="https://yandex.ru/maps/35/krasnodar/?rtext=~Краснодар&amp;rtt=auto" target="_blank" rel="noopener">Построить маршрут</a>
-          <p class="contact-note">Работаю удалённо: приезжать никуда не нужно, всё обсуждение идёт онлайн.</p>
-        </div>
+      <div class="contact-card">
+        <p class="contact-line"><strong>Телефон</strong><a href="tel:+79994618503">+7 (999) 461-85-03</a></p>
+        <p class="contact-line"><strong>Почта</strong><a href="mailto:info@natawweb.ru">info@natawweb.ru</a></p>
+        <p class="contact-line"><strong>Город</strong><a class="city-link" href="https://yandex.ru/maps/35/krasnodar/" target="_blank" rel="noopener">Краснодар</a></p>
+        <p class="contact-line"><strong>Формат работы</strong><span>Удалённо, по всей России</span></p>
+        <p class="contact-note">Демонстрационная форма: введённые данные не отправляются и не сохраняются.</p>
       </div>
     </section>
   </main>
