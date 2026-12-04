@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#170d24">
+  <meta name="description" content="NataWeb — создание сайтов в Краснодаре. Натали. Связаться по телефону.">
+  <title>NataWeb — создание сайтов в Краснодаре</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f7f5f9;
+      --white: #fff;
+      --ink: #17151b;
+      --muted: #625b68;
+      --muted-2: #716b78;
+      --purple: #6c39c4;
+      --purple-light: #a477e4;
+      --line: rgb(39 24 54 / 12%);
+      font-family: "Manrope", "Segoe UI", sans-serif;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--paper); color: var(--ink); }
+    a { color: inherit; }
+    a:focus-visible { outline: 3px solid var(--purple); outline-offset: 5px; }
+    .wrap { width: min(1200px, calc(100% - 64px)); margin-inline: auto; }
+    .topbar { display: flex; min-height: 88px; align-items: center; justify-content: space-between; gap: 28px; border-bottom: 1px solid var(--line); }
+    .brand { display: inline-flex; align-items: center; gap: 11px; flex: 0 0 auto; text-decoration: none; font-size: 19px; font-weight: 700; letter-spacing: -.055em; }
+    .brand-mark { display: grid; width: 36px; height: 36px; place-items: center; border-radius: 50%; background: var(--purple); color: white; font-size: 17px; font-weight: 600; }
+    .nav { display: flex; align-items: center; gap: clamp(18px, 2.7vw, 38px); color: #49434e; font-size: 14px; font-weight: 500; }
+    .nav a { display: inline-flex; min-height: 44px; align-items: center; text-decoration: none; transition: color .18s ease; }
+    .nav a:hover { color: var(--purple); }
+    .header-phone { display: inline-flex; min-height: 46px; align-items: center; justify-content: center; padding: 0 18px; border: 1px solid var(--purple); border-radius: 999px; color: var(--purple); font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+    .hero { display: grid; grid-template-columns: 1fr .94fr; align-items: center; gap: clamp(40px, 6vw, 84px); min-height: 660px; padding-block: 76px 88px; }
+    .hero-copy { position: relative; z-index: 1; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 10px; margin: 0 0 24px; color: var(--purple); font-size: 12px; font-weight: 700; letter-spacing: .11em; text-transform: uppercase; }
+    .eyebrow::before { width: 7px; height: 7px; border-radius: 50%; background: var(--purple); content: ""; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { max-width: 680px; margin-bottom: 24px; font-size: clamp(56px, 7vw, 100px); font-weight: 300; letter-spacing: -.075em; line-height: .99; }
+    h1 span { color: var(--purple); }
+    .hero-text { max-width: 525px; margin-bottom: 32px; color: var(--muted); font-size: clamp(17px, 1.5vw, 19px); font-weight: 400; line-height: 1.75; }
+    .actions { display: flex; align-items: center; flex-wrap: wrap; gap: 18px; }
+    .button { display: inline-flex; min-height: 56px; align-items: center; justify-content: center; gap: 11px; padding: 0 24px; border: 1px solid var(--purple); border-radius: 999px; background: var(--purple); color: white; font-size: 14px; font-weight: 600; text-decoration: none; transition: background .18s ease, transform .18s ease; }
+    .button:hover { transform: translateY(-2px); background: #5529a6; }
+    .button svg { width: 17px; height: 17px; }
+    .hero-note { color: var(--muted-2); font-size: 14px; font-weight: 500; }
+    .hero-art { aspect-ratio: 1.25; min-width: 0; overflow: hidden; margin: 0; border-radius: 12px; background: #efeaf3; box-shadow: 0 24px 60px rgb(34 17 47 / 10%); }
+    .hero-art img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 68% center; }
+    .section { padding-block: 104px; border-top: 1px solid var(--line); }
+    .section-head { display: grid; grid-template-columns: .72fr 1.28fr; gap: clamp(28px, 6vw, 76px); margin-bottom: 48px; }
+    .section-head.centered { display: flex; flex-direction: column; align-items: center; gap: 20px; max-width: 880px; margin: 0 auto 64px; text-align: center; }
+    .section-label { padding-top: 9px; color: var(--purple); font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    .centered .section-label { padding-top: 0; }
+    h2 { max-width: 780px; margin-bottom: 0; font-size: clamp(40px, 5.2vw, 68px); font-weight: 400; letter-spacing: -.065em; line-height: 1.08; }
+    .about-text { grid-column: 2; max-width: 690px; margin: -20px 0 0; color: var(--muted); font-size: 18px; font-weight: 400; line-height: 1.8; }
+    .centered .about-text { grid-column: auto; max-width: 700px; margin: 0 auto; }
+    .about-text strong { color: var(--ink); font-weight: 600; }
+    .services { padding-bottom: 112px; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .card { min-height: 238px; padding: 28px; border: 1px solid var(--line); border-radius: 12px; background: var(--white); transition: border-color .18s ease, transform .18s ease; }
+    .card:hover { transform: translateY(-3px); border-color: rgb(108 57 196 / 40%); }
+    .card-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 44px; }
+    .card-number { color: var(--purple); font-size: 13px; font-weight: 700; letter-spacing: .08em; }
+    .card-icon { display: grid; width: 40px; height: 40px; place-items: center; border: 1px solid rgb(108 57 196 / 20%); border-radius: 50%; color: var(--purple); }
+    .card-icon svg { width: 20px; height: 20px; }
+    .card h3 { margin: 0 0 11px; font-size: 21px; font-weight: 600; letter-spacing: -.035em; }
+    .card p { max-width: 330px; margin-bottom: 0; color: var(--muted); font-size: 15px; font-weight: 400; line-height: 1.75; }
+    .approach { display: grid; grid-template-columns: .72fr 1.28fr; row-gap: 24px; column-gap: clamp(28px, 6vw, 76px); }
+    .approach > .section-label { grid-column: 1 / -1; justify-self: center; padding-top: 0; }
+    .approach-copy { grid-column: 1; }
+    .approach h2 { margin-bottom: 25px; }
+    .approach-intro { max-width: 360px; color: var(--muted); font-size: 16px; font-weight: 400; line-height: 1.75; }
+    .benefits { display: grid; gap: 0; }
+    .benefit { display: grid; grid-template-columns: 64px 1fr; gap: 18px; padding: 22px 0; border-top: 1px solid var(--line); }
+    .benefit:last-child { border-bottom: 1px solid var(--line); }
+    .benefit-number { color: var(--purple); font-size: 14px; font-weight: 700; }
+    .benefit h3 { margin-bottom: 7px; font-size: 19px; font-weight: 600; letter-spacing: -.025em; }
+    .benefit p { max-width: 590px; margin-bottom: 0; color: var(--muted); font-size: 15px; font-weight: 400; line-height: 1.7; }
+    .contact { display: grid; grid-template-columns: 1fr auto; gap: 32px; align-items: end; padding: clamp(30px, 6vw, 64px); overflow: hidden; border-radius: 16px; background: #4f2789; color: white; }
+    .contact .section-label { margin-bottom: 18px; color: #e5d7f7; }
+    .contact h2 { max-width: 640px; margin-bottom: 15px; }
+    .contact p { max-width: 560px; margin-bottom: 0; color: #eee6f7; font-size: 17px; font-weight: 400; line-height: 1.7; }
+    .contact-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 15px; }
+    .contact-phone { font-size: clamp(20px, 2.4vw, 28px); font-weight: 600; letter-spacing: -.03em; text-decoration: none; white-space: nowrap; }
+    .contact .button { border-color: white; background: white; color: #4f2789; }
+    .contact .button:hover { background: #f3edf8; }
+    footer { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-block: 27px 34px; color: var(--muted-2); font-size: 13px; font-weight: 500; }
+    footer a { text-decoration: none; }
+    @media (max-width: 900px) {
+      .wrap { width: min(100% - 48px, 760px); }
+      .topbar { gap: 16px; }
+      .nav { gap: 14px; font-size: 13px; }
+      .header-phone { padding-inline: 13px; font-size: 13px; }
+      .hero { gap: 36px; min-height: 590px; }
+      .hero-art { aspect-ratio: 1.05; }
+      .section { padding-block: 82px; }
+    }
+    @media (max-width: 700px) {
+      .wrap { width: min(100% - 36px, 560px); }
+      .topbar { min-height: auto; display: grid; grid-template-columns: 1fr auto; gap: 12px; padding-block: 16px; }
+      .brand { font-size: 18px; }
+      .brand-mark { width: 34px; height: 34px; }
+      .header-phone { min-height: 44px; padding-inline: 12px; font-size: 12px; }
+      .nav { grid-column: 1 / -1; order: 3; justify-content: space-between; gap: 8px; padding-top: 11px; border-top: 1px solid var(--line); font-size: 12px; }
+      .nav a { min-height: 42px; }
+      .hero { grid-template-columns: 1fr; gap: 28px; min-height: 0; padding-block: 54px 68px; }
+      .eyebrow { margin-bottom: 19px; font-size: 11px; }
+      h1 { max-width: 560px; margin-bottom: 19px; font-size: clamp(48px, 12.5vw, 70px); }
+      .hero-text { margin-bottom: 25px; font-size: 17px; line-height: 1.65; }
+      .button { min-height: 54px; padding-inline: 21px; }
+      .hero-art { aspect-ratio: 1.2; border-radius: 10px; }
+      .hero-art img { object-position: 69% center; }
+      .section { padding-block: 70px; }
+      .section-head { grid-template-columns: 1fr; gap: 14px; margin-bottom: 30px; }
+      .section-head.centered { gap: 14px; margin-bottom: 38px; }
+      .section-label { padding-top: 0; font-size: 11px; }
+      h2 { font-size: clamp(35px, 9.2vw, 48px); }
+      .about-text { grid-column: auto; margin: 0; font-size: 17px; }
+      .cards { grid-template-columns: 1fr; gap: 12px; }
+      .card { min-height: 0; padding: 23px; border-radius: 10px; }
+      .card-top { margin-bottom: 32px; }
+      .card h3 { font-size: 20px; }
+      .card p { font-size: 15px; }
+      .approach { grid-template-columns: 1fr; gap: 18px; }
+      .approach > .section-label, .approach-copy { grid-column: 1; }
+      .approach h2 { margin-bottom: 18px; }
+      .approach-intro { margin-bottom: 8px; }
+      .benefit { grid-template-columns: 42px 1fr; gap: 12px; padding-block: 19px; }
+      .benefit h3 { font-size: 18px; }
+      .contact { grid-template-columns: 1fr; gap: 28px; padding: 30px 24px; border-radius: 12px; }
+      .contact h2 { font-size: clamp(34px, 9vw, 46px); }
+      .contact p { font-size: 16px; }
+      .contact-actions { gap: 13px; }
+      .contact-phone { font-size: clamp(21px, 6vw, 26px); }
+      footer { flex-direction: column; align-items: flex-start; gap: 11px; padding-block: 23px 29px; }
+    }
+    @media (max-width: 370px) {
+      .wrap { width: calc(100% - 30px); }
+      .nav { gap: 5px; font-size: 11px; }
+      .header-phone { padding-inline: 10px; font-size: 11px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+    }
+
+.section-intro { max-width: 680px; margin: 20px 0 0; color: var(--muted); font-size: 17px; line-height: 1.75; }
+.insight-grid, .steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.insight, .step { padding: 25px; border: 1px solid var(--line); border-radius: 12px; background: var(--white); }
+.insight > span, .step > span, .content-list > div > span { color: var(--purple); font-size: 12px; font-weight: 700; letter-spacing: .08em; }
+.insight h3, .step h3 { margin: 32px 0 9px; font-size: 19px; font-weight: 600; letter-spacing: -.03em; }
+.insight p, .step p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.7; }
+.content-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 36px; border-top: 1px solid var(--line); }
+.content-list > div { display: grid; grid-template-columns: 45px 1fr; gap: 10px; align-items: start; padding: 22px 0; border-bottom: 1px solid var(--line); }
+.content-list p { margin: 0; color: var(--muted); line-height: 1.7; }
+.content-list strong { color: var(--ink); font-weight: 600; }
+.steps-grid { grid-template-columns: repeat(4, 1fr); }
+.prepare { display: grid; grid-template-columns: .8fr 1.2fr; row-gap: 24px; column-gap: clamp(28px, 6vw, 76px); }
+.prepare > .section-label { grid-column: 1 / -1; justify-self: center; padding-top: 0; }
+.prepare-copy { grid-column: 1; }
+.prepare-copy h2 { margin-bottom: 16px; }
+.prepare-list { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
+.prepare-list li { position: relative; padding: 18px 0 18px 30px; border-bottom: 1px solid var(--line); color: var(--muted); line-height: 1.65; }
+.prepare-list li:first-child { border-top: 1px solid var(--line); }
+.prepare-list li::before { position: absolute; left: 2px; color: var(--purple); content: "↗"; }
+.faq-list { border-top: 1px solid var(--line); }
+.faq-list details { border-bottom: 1px solid var(--line); }
+.faq-list summary { position: relative; padding: 22px 42px 22px 0; cursor: pointer; font-size: 18px; font-weight: 600; letter-spacing: -.02em; list-style: none; }
+.faq-list summary::-webkit-details-marker { display: none; }
+.faq-list summary::after { position: absolute; right: 4px; color: var(--purple); content: "+"; font-size: 25px; font-weight: 400; }
+.faq-list details[open] summary::after { content: "−"; }
+.faq-list details p { max-width: 760px; margin: -4px 0 22px; color: var(--muted); line-height: 1.75; }
+.faq-list p a { color: var(--purple); font-weight: 600; }
+.invite-inner { display: flex; align-items: center; justify-content: space-between; gap: 28px; padding: clamp(28px, 5vw, 54px); border: 1px solid rgb(108 57 196 / 15%); border-radius: 14px; background: #f0eaf8; }
+.invite .section-label { margin-bottom: 15px; }
+.invite h2 { font-size: clamp(36px, 4.5vw, 56px); }
+.invite p { max-width: 550px; margin: 14px 0 0; color: var(--muted); line-height: 1.7; }
+.audience-band { position: relative; width: 100%; max-width: none; margin: 0; padding: 110px max(32px, calc((100% - 1200px) / 2)); overflow: hidden; border: 0; background: #eee7f6; }
+.audience-inner { position: relative; max-width: 1200px; margin-inline: auto; }
+.audience-heading { position: relative; z-index: 1; max-width: 880px; margin: 0 auto 48px; }
+.audience-heading h2 { max-width: 710px; }
+.audience-art { position: absolute; top: -120px; right: -12px; width: min(30vw, 300px); color: #9569cf; opacity: .58; }
+.insight-grid { position: relative; z-index: 1; }
+.insight { min-height: 215px; padding: 27px; border: 0; border-radius: 4px; background: #fff; box-shadow: 0 10px 38px rgb(55 28 88 / 6%); }
+.insight:nth-child(2) { transform: translateY(28px); }
+.insight:nth-child(3) { background: #6c39c4; color: #fff; }
+.insight:nth-child(3) > span, .insight:nth-child(3) p { color: #f0e7fb; }
+.insight:nth-child(3) h3 { color: #fff; }
+.content-band { width: 100%; max-width: none; margin: 0; padding: 112px max(32px, calc((100% - 1200px) / 2)); border: 0; background: linear-gradient(125deg, #452276 0%, #6134a5 56%, #7547bb 100%); color: #fff; }
+.content-inner { max-width: 1200px; margin-inline: auto; }
+.content-band .section-head { margin-bottom: 48px; }
+.content-band .section-label { color: #e7d6fb; }
+.content-band h2 { max-width: 880px; }
+.content-band .section-intro { color: #e8dff2; }
+.content-list { border-top-color: rgb(255 255 255 / 28%); }
+.content-list > div { min-height: 104px; grid-template-columns: 50px 1fr; gap: 14px; align-items: center; border-bottom-color: rgb(255 255 255 / 28%); }
+.content-list > div > span { display: grid; width: 34px; height: 34px; place-items: center; border: 1px solid rgb(255 255 255 / 48%); border-radius: 50%; color: #fff; }
+.content-list p, .content-list strong { color: #f8f4fc; }
+.process-band { background: #f2eef6; }
+.steps-grid { gap: 0; align-items: start; }
+.process-band .section-head.centered { margin-bottom: 48px; }
+.step { min-height: 220px; padding: 0 14px; border: 0; border-radius: 0; background: transparent; text-align: center; }
+.step > span { display: block; width: auto; height: auto; border: 0; border-radius: 0; background: transparent; }
+.step h3 { margin-top: 24px; }
+.prepare-list { grid-column: 2; }
+.faq .questions-head.centered { margin-bottom: 48px; }
+.prepare { position: relative; }
+.prepare::after { position: absolute; right: 1%; bottom: 6%; width: 170px; height: 170px; border: 1px solid rgb(108 57 196 / 17%); border-radius: 50%; box-shadow: 0 0 0 16px rgb(108 57 196 / 4%), 0 0 0 34px rgb(108 57 196 / 3%); content: ""; pointer-events: none; }
+.prepare-list { position: relative; z-index: 1; padding-right: 50px; }
+@media (max-width: 900px) { .steps-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 700px) {
+.audience-band, .content-band { padding: 72px 18px; }
+.audience-heading { margin-bottom: 30px; }
+.audience-art { top: -40px; right: -50px; width: 190px; opacity: .42; }
+.insight:nth-child(2) { transform: none; }
+.insight:nth-child(3) { background: #6c39c4; }
+.content-band .section-head { margin-bottom: 30px; }
+.content-list > div { min-height: 0; padding-block: 17px; }
+.steps-grid { gap: 24px 0; }
+.step { min-height: 200px; padding-right: 14px; }
+.prepare::after { right: -8px; bottom: 12%; width: 100px; height: 100px; box-shadow: 0 0 0 11px rgb(108 57 196 / 4%), 0 0 0 23px rgb(108 57 196 / 3%); }
+.prepare-list { padding-right: 15px; }
+.section-intro { margin-top: 13px; font-size: 16px; }
+.insight-grid, .steps-grid, .content-list { grid-template-columns: 1fr; gap: 10px; }
+.insight, .step { padding: 22px; }
+.insight h3, .step h3 { margin-top: 24px; }
+.content-list { gap: 0; }
+.content-list > div { grid-template-columns: 37px 1fr; padding-block: 17px; }
+.prepare { grid-template-columns: 1fr; gap: 18px; }
+.prepare > .section-label { grid-column: 1; }
+.prepare-copy, .prepare-list { grid-column: 1; }
+.audience-art { top: -72px; right: -30px; width: 140px; opacity: .3; }
+.faq-list summary { padding-block: 19px; font-size: 16px; }
+.invite-inner { align-items: flex-start; flex-direction: column; padding: 28px 23px; }
+}
+
+    .portfolio-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .project { min-width: 0; margin: 0; overflow: hidden; border-radius: 12px; background: #fff; box-shadow: 0 16px 44px rgb(34 17 47 / 7%); }
+    .concept-art { display: grid; min-height: 248px; padding: 18px; overflow: hidden; place-items: center; }
+    .concept-screen { position: relative; display: flex; width: 100%; min-width: 0; aspect-ratio: 1.18; flex-direction: column; overflow: hidden; border-radius: 7px; box-shadow: 0 14px 32px rgb(30 20 40 / 15%); }
+    .concept-top { display: flex; min-width: 0; align-items: center; justify-content: space-between; gap: 8px; font-size: 9px; letter-spacing: .08em; }
+    .concept-top span { min-width: 0; flex: 1; overflow: hidden; text-align: center; text-overflow: ellipsis; white-space: nowrap; }
+    .concept-top b { flex: 0 0 auto; font-size: 9px; font-weight: 700; }
+    .concept-body { display: grid; min-width: 0; flex: 1; grid-template-columns: 1.1fr .9fr; align-items: center; gap: 6px; }
+    .concept-copy { min-width: 0; }
+    .concept-copy small { display: block; margin-bottom: 9px; font-size: 8px; letter-spacing: .12em; }
+    .concept-copy strong { display: block; font-size: clamp(17px, 2.2vw, 26px); line-height: .98; letter-spacing: -.06em; }
+    .concept-copy i { display: inline-block; margin-top: 14px; padding: 7px 9px; border-radius: 999px; font-size: 8px; font-style: normal; }
+    .concept-shape { position: relative; display: grid; width: min(100%, 108px); aspect-ratio: 1; place-items: center; justify-self: center; }
+    .concept-shape::before, .concept-shape::after { position: absolute; content: ""; }
+    .concept-store { padding: 14px; background: #f1e8db; color: #25231f; font-family: Georgia, serif; }
+    .concept-store .concept-body { padding-top: 10px; }
+    .concept-store .concept-copy strong { font-family: Georgia, serif; font-weight: 400; }
+    .concept-store .concept-copy i { border: 1px solid #595044; }
+    .store-object { border: 1px solid rgb(42 33 22 / 10%); border-radius: 48% 48% 18% 18%; background: linear-gradient(145deg, #fffaf1 0 25%, #d8b88d 26% 30%, #e6d4ba 31%); box-shadow: 10px 15px 22px rgb(81 58 31 / 15%); transform: rotate(-8deg); }
+    .store-object::before { top: 13%; width: 26%; height: 16%; border-radius: 3px 3px 0 0; background: #b38b5f; }
+    .store-object::after { width: 42%; height: 26%; border: 1px solid rgb(57 43 27 / 20%); background: rgb(255 250 242 / 72%); }
+    .concept-service { padding: 14px; background: #292334; color: #fbf8ff; font-family: Arial, sans-serif; }
+    .concept-service .concept-copy strong { font-weight: 500; letter-spacing: -.07em; }
+    .concept-service .concept-copy i { background: #c0a3ef; color: #241d2d; }
+    .service-shape::before { inset: 8% 12%; border-radius: 52% 52% 8% 8%; background: linear-gradient(155deg, #d8c3f6 0 36%, #a67bd9 37% 100%); transform: skewY(-8deg); }
+    .service-shape::after { right: 4%; bottom: 8%; width: 42%; height: 58%; border: 1px solid rgb(255 255 255 / 55%); border-radius: 48% 48% 0 0; background: linear-gradient(90deg, transparent 48%, rgb(255 255 255 / 55%) 49% 51%, transparent 52%); }
+    .concept-editorial { padding: 14px; background: #f3e9e8; color: #272123; font-family: Georgia, serif; }
+    .concept-editorial .concept-body { grid-template-columns: 1fr 1fr; }
+    .concept-editorial .concept-copy strong { font-size: clamp(20px, 2.6vw, 31px); font-weight: 400; }
+    .concept-editorial .concept-copy i { background: #272123; color: #fff; }
+    .editorial-shape::before { inset: 5%; border-radius: 48% 48% 4px 4px; background: linear-gradient(145deg, #ce817b, #704f63); }
+    .editorial-shape::after { right: 5%; bottom: 4%; width: 45%; height: 47%; border: 7px solid #f4ce9c; border-radius: 50%; }
+    .project figcaption { display: flex; min-height: 92px; flex-direction: column; align-items: flex-start; padding: 20px 22px 22px; }
+    .project h3 { margin: 0 0 5px; font-size: 19px; font-weight: 650; letter-spacing: -.03em; }
+    .project p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.6; }
+    .concept-tag { margin-bottom: 9px; padding: 4px 8px; border-radius: 99px; background: #eee7f6; color: #59328e; font-size: 10px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
+    .included-band { padding-block: 96px; background: #eee7f6; }
+    .included-band .section-head { margin-bottom: 42px; }
+    .included-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: rgb(108 57 196 / 15%); }
+    .included-item { min-height: 190px; padding: 28px; background: #f7f4fa; }
+    .included-item span { color: var(--purple); font-size: 12px; font-weight: 700; letter-spacing: .1em; }
+    .included-item h3 { margin: 28px 0 8px; font-size: 20px; }
+    .included-item p { margin: 0; color: var(--muted); line-height: 1.7; }
+    .price-band { padding-block: 96px; background: #241735; color: #fff; }
+    .price-band .section-label { color: #d5c0f0; }
+    .price-band h2 { max-width: 740px; }
+    .price-copy { max-width: 650px; margin: 22px 0 32px; color: #e3dbea; font-size: 17px; line-height: 1.75; }
+    .price-factors { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
+    .price-factors li { padding: 10px 14px; border: 1px solid rgb(255 255 255 / 28%); border-radius: 999px; color: #f5effb; font-size: 14px; }
+    .contact-form { display: grid; width: min(100%, 520px); gap: 14px; }
+    .contact-form label { display: grid; gap: 7px; color: #211a29; font-size: 13px; font-weight: 700; }
+    .contact-form input { width: 100%; min-height: 48px; padding: 0 14px; border: 1px solid #a99bb6; border-radius: 8px; background: #fff; color: #211a29; font: inherit; }
+    .contact-form input::placeholder { color: #716779; opacity: 1; }
+    .contact-form input:focus-visible { border-color: #6c39c4; outline: 3px solid #6c39c4; outline-offset: 2px; }
+    .form-disclaimer { margin: 0; color: #342b3d; font-size: 13px !important; }
+    .form-status { min-height: 1.5em; color: #211a29 !important; font-weight: 600 !important; }
+    @media (max-width: 900px) { .portfolio-grid, .included-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 700px) { .portfolio-grid, .included-grid { grid-template-columns: minmax(0, 1fr); } .concept-art { min-height: 230px; } .included-band, .price-band { padding-block: 72px; } .included-item { min-height: 0; } .included-item h3 { margin-top: 20px; } }
+    @media (max-width: 370px) { .concept-art { min-height: 210px; padding: 14px; } .project figcaption { padding: 16px; } }
+  </style>
+</head>
+<body>
+  <header class="wrap topbar">
+    <a class="brand" href="#top" aria-label="NataWeb — на главную"><span class="brand-mark">N</span>NataWeb</a>
+    <nav class="nav" aria-label="Основная навигация">
+      <a href="#about">Обо мне</a>
+      <a href="#portfolio">Примеры</a>
+      <a href="#services">Услуги</a>
+      <a href="#pricing">Стоимость</a>
+      <a href="#approach">Подход</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <a class="header-phone" href="tel:+79994618503">+7 (999) 461-85-03</a>
+  </header>
+
+  <main id="top">
+    <section class="wrap hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">Создание сайтов · Краснодар</p>
+        <h1 id="hero-title">Сайт, который <span>говорит за вас.</span></h1>
+        <p class="hero-text">Я Натали. Создаю сайты для услуг, компаний и личных проектов — с ясной структурой и удобной версией для телефона.</p>
+        <div class="actions">
+          <a class="button" href="tel:+79994618503">Обсудить сайт
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11M10 5l5 5-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <span class="hero-note">Натали · Краснодар</span>
+        </div>
+      </div>
+      <figure class="hero-art"><img src="assets/nataweb-hero-editorial.jpg" alt="Ноутбук и смартфон с макетом сайта" fetchpriority="high" decoding="async"></figure>
+    </section>
+
+    <section class="wrap section" id="about" aria-labelledby="about-title">
+      <div class="section-head centered">
+        <div class="section-label">01 / Обо мне</div>
+        <h2 id="about-title">Понятно рассказать о том, что вы делаете.</h2>
+        <p class="about-text"><strong>Я Натали, создаю сайты в Краснодаре.</strong> Обсуждаю задачу лично и помогаю собрать информацию о вашем деле в понятную страницу.</p>
+      </div>
+    </section>
+
+    <section class="wrap section" id="portfolio" aria-labelledby="portfolio-title">
+      <div class="section-head centered"><div class="section-label">Визуальные идеи</div><h2 id="portfolio-title">Три направления дизайна.</h2><p class="section-intro">Демо-макеты показывают, как по-разному может выглядеть сайт под вашу задачу.</p></div>
+      <div class="portfolio-grid">
+        <figure class="project"><div class="concept-art"><div class="concept-screen concept-store" aria-hidden="true"><div class="concept-top"><b>OBJECTS</b><span>КОЛЛЕКЦИЯ · О НАС</span><b>↗</b></div><div class="concept-body"><div class="concept-copy"><small>ПРЕДМЕТЫ ДЛЯ ДОМА</small><strong>Тише.<br>Ближе.<br>Ваше.</strong><i>Смотреть коллекцию</i></div><span class="concept-shape store-object"></span></div></div></div><figcaption><span class="concept-tag">Демо-макет</span><h3>Интернет-магазин</h3><p>Витрина товаров и коллекций</p></figcaption></figure>
+        <figure class="project"><div class="concept-art"><div class="concept-screen concept-service" aria-hidden="true"><div class="concept-top"><b>ПРАКТИКА</b><span>УСЛУГИ · ОБО МНЕ · СВЯЗЬ</span><b>↗</b></div><div class="concept-body"><div class="concept-copy"><small>ПРОСТРАНСТВО ДЛЯ СЕБЯ</small><strong>Выдохнуть.<br>Разобраться.</strong><i>Записаться на встречу</i></div><span class="concept-shape service-shape"></span></div></div></div><figcaption><span class="concept-tag">Демо-макет</span><h3>Сайт специалиста</h3><p>Услуги, подход и запись на разговор</p></figcaption></figure>
+        <figure class="project"><div class="concept-art"><div class="concept-screen concept-editorial" aria-hidden="true"><div class="concept-top"><b>ЛИЧНЫЙ ПРОЕКТ</b><span>ИСТОРИЯ · ЗАМЕТКИ</span><b>↗</b></div><div class="concept-body"><div class="concept-copy"><small>ЗАМЕЧАТЬ ВАЖНОЕ</small><strong>Собирать<br>впечатления.</strong><i>Читать историю</i></div><span class="concept-shape editorial-shape"></span></div></div></div><figcaption><span class="concept-tag">Демо-макет</span><h3>Личный проект</h3><p>История, заметки и авторский стиль</p></figcaption></figure>
+      </div>
+    </section>
+    <section class="section included-band" id="included" aria-labelledby="included-title"><div class="wrap">
+      <div class="section-head centered"><div class="section-label">Что входит</div><h2 id="included-title">От структуры до версии для телефона.</h2><p class="section-intro">Содержание и оформление страницы собираются вокруг вашей задачи.</p></div>
+      <div class="included-grid"><article class="included-item"><span>01</span><h3>Структура страницы</h3><p>Определяем нужные разделы и порядок информации.</p></article><article class="included-item"><span>02</span><h3>Визуальный дизайн</h3><p>Подбираем оформление, типографику и акценты для страницы.</p></article><article class="included-item"><span>03</span><h3>Версия для телефона</h3><p>Настраиваем расположение блоков для небольшого экрана.</p></article></div>
+    </div></section>
+    <section class="wrap section services" id="services" aria-labelledby="services-title">
+      <div class="section-head centered">
+        <div class="section-label">02 / Услуги</div>
+        <h2 id="services-title">Сайт под вашу задачу.</h2>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <div class="card-top"><span class="card-number">01</span><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 5.5h14v13H5zM8 9h8M8 12h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span></div>
+          <h3>Сайт-визитка</h3>
+          <p>Кратко о вас, услугах и способах связи — в одном месте.</p>
+        </article>
+        <article class="card">
+          <div class="card-top"><span class="card-number">02</span><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4.5 6.5h15v11h-15zM8 10h8M8 13h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span></div>
+          <h3>Страница услуги</h3>
+          <p>Понятное описание предложения и важная информация для клиента.</p>
+        </article>
+        <article class="card">
+          <div class="card-top"><span class="card-number">03</span><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4.5 19V5h15v14zM8 8h3v3H8zM13 8h3M13 11h3M8 14h8M8 17h8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <h3>Сайт компании</h3>
+          <p>Разделы о направлении, услугах и контактах вашей компании.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section price-band" id="pricing" aria-labelledby="pricing-title"><div class="wrap"><div class="section-label">Стоимость</div><h2 id="pricing-title">Сайт — от 15 000 ₽.</h2><p class="price-copy">Стоимость зависит от типа сайта, количества разделов, сложности дизайна, дополнительных функций и готовности материалов. Сначала обсудим задачу — после этого я рассчитаю цену и согласую её с вами до начала работы.</p><ul class="price-factors"><li>Состав и сложность</li><li>Разделы страницы</li><li>Дополнительные функции</li><li>Готовность материалов</li></ul></div></section>
+
+    <section class="wrap section approach" id="approach" aria-labelledby="approach-title">
+      <div class="section-label">03 / Подход</div>
+      <div class="approach-copy">
+        <h2 id="approach-title">Удобно смотреть. Легко понять.</h2>
+        <p class="approach-intro">В центре — содержание сайта и то, как посетитель будет им пользоваться.</p>
+      </div>
+      <div class="benefits">
+        <article class="benefit"><span class="benefit-number">01</span><div><h3>Сначала — главное</h3><p>Структура помогает быстро увидеть, что вы предлагаете и как с вами связаться.</p></div></article>
+        <article class="benefit"><span class="benefit-number">02</span><div><h3>Для большого и маленького экрана</h3><p>Текст и блоки подстраиваются под телефон и компьютер.</p></div></article>
+        <article class="benefit"><span class="benefit-number">03</span><div><h3>Связь напрямую</h3><p>Вы обсуждаете сайт со мной — Натали.</p></div></article>
+      </div>
+    </section>
+
+    <section class="section audience-band" id="for-whom" aria-labelledby="for-whom-title">
+<div class="audience-inner">
+<svg class="audience-art" viewBox="0 0 400 330" fill="none" aria-hidden="true">
+<circle cx="217" cy="163" r="118" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="217" cy="163" r="85" stroke="currentColor" stroke-opacity=".55"/>
+<circle cx="217" cy="163" r="50" fill="#d9c7ee"/>
+<path d="M217 45a118 118 0 0 1 118 118M217 78a85 85 0 0 1 85 85" stroke="currentColor" stroke-width="8" stroke-linecap="round"/>
+<rect x="24" y="70" width="96" height="126" rx="8" fill="#fff" stroke="currentColor" stroke-width="1.5"/>
+<path d="M43 98h58M43 116h42M43 134h50" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".68"/>
+<rect x="284" y="226" width="94" height="64" rx="32" fill="#6c39c4"/>
+<path d="M310 258h40m-12-12 12 12-12 12" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="217" cy="163" r="12" fill="#6c39c4"/>
+</svg>
+<div class="audience-heading">
+<div class="section-head centered">
+<div class="section-label">04 / Для кого</div>
+<h2 id="for-whom-title">Когда важно объяснить своё дело просто.</h2>
+<p class="section-intro">Страница может пригодиться специалисту, небольшой компании или автору проекта, которому нужно собрать основную информацию в одном месте.</p>
+</div>
+</div>
+<div class="insight-grid">
+<article class="insight"><span>01</span><h3>Представить услугу</h3><p>Коротко рассказать, что вы предлагаете и кому это подходит.</p></article>
+<article class="insight"><span>02</span><h3>Собрать главное</h3><p>Показать важные сведения, чтобы человеку было проще сориентироваться.</p></article>
+<article class="insight"><span>03</span><h3>Облегчить связь</h3><p>Разместить понятный способ связаться с вами прямо на странице.</p></article>
+</div>
+</div>
+</section>
+<section class="section content-band" id="content" aria-labelledby="content-title">
+<div class="content-inner">
+<div class="section-head centered"><div class="section-label">05 / Содержание</div><h2 id="content-title">Только то, что помогает разобраться.</h2><p class="section-intro">Набор разделов зависит от вашей задачи. Вместе можно определить, какая информация нужна посетителю.</p></div>
+<div class="content-list">
+<div><span>01</span><p><strong>О предложении</strong> — что вы делаете и кому это может быть полезно.</p></div>
+<div><span>02</span><p><strong>Об услуге или компании</strong> — важные детали и ответы на частые вопросы.</p></div>
+<div><span>03</span><p><strong>О вас</strong> — краткий рассказ, если он помогает понять ваш подход.</p></div>
+<div><span>04</span><p><strong>Контакты</strong> — удобный способ задать вопрос или обсудить задачу.</p></div>
+</div>
+</div>
+</section>
+<section class="wrap section process-band" id="steps" aria-labelledby="steps-title">
+<div class="section-head centered"><div class="section-label">06 / Этапы</div><h2 id="steps-title">Сначала обсудим, затем соберём страницу.</h2><p class="section-intro">Предлагаемый порядок работы: сначала согласовать задачу и содержание, а затем переходить к оформлению.</p></div>
+<div class="steps-grid">
+<article class="step"><span>01</span><h3>Обсудить задачу</h3><p>Поговорим о вашем деле, для кого сайт и что важно рассказать.</p></article>
+<article class="step"><span>02</span><h3>Собрать структуру</h3><p>Определим нужные разделы и порядок информации.</p></article>
+<article class="step"><span>03</span><h3>Согласовать вид</h3><p>Обсудим оформление страницы и её основные акценты.</p></article>
+<article class="step"><span>04</span><h3>Посмотреть вместе</h3><p>Проверим, удобно ли читать страницу на телефоне и компьютере.</p></article>
+</div>
+</section>
+
+    <section class="wrap section prepare" id="prepare" aria-labelledby="prepare-title">
+<div class="section-label">07 / Подготовка</div>
+<div class="prepare-copy"><h2 id="prepare-title">Что полезно рассказать о задаче.</h2><p class="section-intro">Необязательно готовить всё заранее. Для первого разговора достаточно общего представления.</p></div>
+<ul class="prepare-list"><li>Чем вы занимаетесь и что хотите предложить на сайте.</li><li>Кто ваши клиенты или для кого предназначена услуга.</li><li>Как с вами удобнее связаться.</li><li>Тексты и фотографии, если они уже есть.</li></ul>
+</section>
+<section class="wrap section faq" id="questions" aria-labelledby="questions-title">
+<div class="section-head centered questions-head"><div class="section-label">08 / Вопросы</div><h2 id="questions-title">Перед первым разговором.</h2><p class="section-intro">Основные детали можно определить, когда станет понятен объём задачи.</p></div>
+<div class="faq-list">
+<details><summary>Сколько стоит сайт?</summary><p>Стоимость зависит от типа сайта и объёма работы. Обсудим задачу и состав страницы, после этого можно определить цену.</p></details>
+<details><summary>Сколько времени займёт работа?</summary><p>Срок зависит от объёма задачи и готовности материалов. Его можно обсудить после того, как определим содержание сайта.</p></details>
+<details><summary>Нужно ли заранее подготовить тексты и фотографии?</summary><p>Если тексты или фотографии уже есть, их можно обсудить. Также полезно рассказать об услуге, аудитории и контактных данных.</p></details>
+<details><summary>Сайт будет удобно смотреть с телефона?</summary><p>Да. Эта страница адаптируется для просмотра на телефоне и компьютере.</p></details>
+<details><summary>Как начать обсуждение?</summary><p>Позвоните Натали по номеру <a href="tel:+79994618503">+7 (999) 461-85-03</a> и расскажите, какой сайт вам нужен.</p></details>
+</div>
+</section>
+<section class="wrap section invite" id="contacts" aria-labelledby="invite-title"><div class="invite-inner"><div><div class="section-label">Следующий шаг</div><h2 id="invite-title">Расскажите, какой сайт вам нужен.</h2><p>Заполните форму для демонстрации или позвоните Натали, чтобы обсудить задачу.</p><p><a class="contact-phone" href="tel:+79994618503">+7 (999) 461-85-03</a></p></div><form class="contact-form" id="inquiry-form"><label for="first-name">Имя<input id="first-name" name="first-name" autocomplete="given-name" placeholder="Ваше имя" required></label><label for="last-name">Фамилия<input id="last-name" name="last-name" autocomplete="family-name" placeholder="Ваша фамилия" required></label><label for="phone">Телефон<input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" required></label><p class="form-disclaimer">Демонстрационная форма: введённые данные не отправляются и не сохраняются.</p><button class="button" id="check-inquiry" type="button">Отправить</button><p class="form-status" id="form-status" role="status" aria-live="polite"></p></form></div></section>
+  </main>
+
+  <footer class="wrap">
+    <span>NataWeb · Натали · Краснодар</span>
+    <a href="tel:+79994618503">+7 (999) 461-85-03</a>
+  </footer>
+<script>
+    const inquiryForm = document.getElementById("inquiry-form");
+    document.getElementById("check-inquiry").addEventListener("click", function () {
+      if (!inquiryForm.reportValidity()) return;
+      document.getElementById("form-status").textContent = "Проверка заполнения пройдена. Это демонстрация: данные не отправлялись и не сохранялись.";
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+User-agent: CEO-AEO-SiteAudit
+Allow: /
+
+Sitemap: https://6kpymm28dp-dot.github.io/sitemap.xml
